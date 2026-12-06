@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>정수 징검다리 검사</title>
+<style>body { font: 16px/1.7 system-ui; max-width: 850px; padding: 30px; margin: auto; } pre { white-space: pre-wrap; }</style>
+<h1>정수 계산 및 애니메이션 검사</h1><pre id="results">검사 중…</pre>
+<script type="module">
+  import { runMathTests } from './math.test.js';
+  const output = document.querySelector('#results');
+  try { const passed = await runMathTests(); output.textContent = passed.map(name => `통과  ${name}`).join('\n'); }
+  catch (error) { output.textContent = `실패  ${error.stack}`; console.error(error); }
+</script></html>
